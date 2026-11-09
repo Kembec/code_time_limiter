@@ -24,6 +24,9 @@ function atClock(match, now) {
 	if (end.getTime() <= now) {
 		end.setDate(end.getDate() + 1);
 	}
+	if (end.getTime() - now < MINUTE) {
+		return { ok: false, reason: "tooShort" };
+	}
 
 	return { ok: true, kind: "clock", endsAt: end.getTime() };
 }
