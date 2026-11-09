@@ -98,3 +98,13 @@ test("the minimum limit is one minute, as the README promises", () => {
 	assert.equal(clock.parseLimit("24h", now).ok, true);
 	assert.equal(clock.parseLimit("25h", now).reason, "tooLong");
 });
+
+test("a clock under one minute away is too short, as the README promises", () => {
+	const now = new Date(2026, 9, 27, 18, 29, 30, 0).getTime();
+	const short = clock.parseLimit("18:30", now);
+	assert.equal(short.ok, false);
+	assert.equal(short.reason, "tooShort");
+	assert.equal(clock.parseLimit("18:31", now).endsAt, new Date(2026, 9, 27, 18, 31).getTime());
+	assert.equal(clock.parseLimit("18:30", new Date(2026, 9, 27, 18, 29, 0, 0).getTime()).ok, true);
+	assert.equal(clock.parseLimit("18:29", now).endsAt, new Date(2026, 9, 28, 18, 29).getTime());
+});
