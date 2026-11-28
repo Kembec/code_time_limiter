@@ -8,6 +8,9 @@ on:
 jobs:
   build-and-test:
     strategy:
+      # A failing OS must not cancel the others: macOS fails before and after the Bun move (spawn of the VS Code app),
+      # and with fail-fast it hid the Windows result.
+      fail-fast: false
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
