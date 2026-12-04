@@ -16,7 +16,7 @@ jobs:
     # vsce runs on node through its bin; it comes from devDependencies (@vscode/vsce), not the deprecated global vsce.
     - uses: actions/setup-node@v4
       with:
-        node-version: '18.x'
+        node-version: '22.x'
     - run: bun install --frozen-lockfile
     - run: bun x vsce package
     - run: bun x vsce publish -p ${{ secrets.TOKEN_VSCE }}
