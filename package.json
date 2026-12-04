@@ -79,7 +79,7 @@
 	},
 	"scripts": {
 		"lint": "eslint .",
-		"pretest": "npm run lint",
+		"pretest": "bun run lint",
 		"test": "vscode-test",
 		"test:unit": "node --test test/unit/",
 		"deploy": "vsce publish"
